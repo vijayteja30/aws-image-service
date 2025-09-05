@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# LocalStack data
+.localstack/
+
+# IDE
+.vscode/
+.idea/
+
+# Packages
+lambda.zip
+
+# pytest cache
+.pytest_cache/

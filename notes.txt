@@ -1,0 +1,7 @@
+#Create AWS S3 Bucket in Localstack manually.
+1. aws --endpoint-url=http://localhost:4566 s3 mb s3://cf-packages
+2. aws --endpoint-url=http://localhost:4566 s3 ls
+
+# To see lambda logs:
+docker compose logs -f localstack
+
