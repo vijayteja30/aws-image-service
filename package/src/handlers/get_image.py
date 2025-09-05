@@ -1,15 +1,17 @@
 from __future__ import annotations
 import os
 import boto3
-from src.common.utils import resp, require_env
+from src.common.utils import resp, require_env, get_client
 
-s3 = boto3.client("s3", endpoint_url=os.getenv("AWS_ENDPOINT_URL"))
-ddb = boto3.client("dynamodb", endpoint_url=os.getenv("AWS_ENDPOINT_URL"))
+# s3 = boto3.client("s3", endpoint_url=os.getenv("AWS_ENDPOINT_URL"))
+# ddb = boto3.client("dynamodb", endpoint_url=os.getenv("AWS_ENDPOINT_URL"))
 
 BUCKET = require_env("BUCKET_NAME")
 TABLE = require_env("TABLE_NAME")
 
 def handler(event, context):
+    s3 = get_client("s3")
+    ddb = get_client("dynamodb")
     path_params = event.get("pathParameters") or {}
     image_id = path_params.get("imageId")
     if not image_id:

@@ -1,12 +1,13 @@
 from __future__ import annotations
 import os, urllib.parse
 import boto3
-from src.common.utils import resp, require_env
+from src.common.utils import resp, require_env, get_client
 
-ddb = boto3.client("dynamodb", endpoint_url=os.getenv("AWS_ENDPOINT_URL"))
+# ddb = boto3.client("dynamodb", endpoint_url=os.getenv("AWS_ENDPOINT_URL"))
 TABLE = require_env("TABLE_NAME")
 
 def handler(event, context):
+    ddb = get_client("dynamodb")
     qs = event.get("queryStringParameters") or {}
     user_id = qs.get("userId")
     tag = qs.get("tag")

@@ -1,6 +1,7 @@
 from __future__ import annotations
-import base64, json, os, uuid, datetime
+import base64, json, os, uuid, datetime, boto3
 from typing import Any, Dict
+
 
 def now_iso() -> str:
     return datetime.datetime.utcnow().replace(microsecond=0).isoformat() + "Z"
@@ -25,3 +26,10 @@ def require_env(name: str) -> str:
 
 def decode_base64(b64: str) -> bytes:
     return base64.b64decode(b64)
+
+def get_client(service: str):
+    """Return boto3 client patched for moto (no endpoint_url) or LocalStack (with endpoint_url)."""
+    endpoint = os.getenv("AWS_ENDPOINT_URL")
+    if endpoint:
+        return boto3.client(service, endpoint_url=endpoint)
+    return boto3.client(service, region_name="us-east-1")
