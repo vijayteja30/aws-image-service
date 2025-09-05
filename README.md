@@ -83,6 +83,12 @@ curl -s "$API_URL/images/<imageId>" | jq
 curl -s -X DELETE "$API_URL/images/<imageId>" | jq
 ```
 
+## Run Test Scripts
+```bash
+# run tests from root folder
+PYTHONPATH=. pytest -q tests
+```
+
 ---
 
 ## Project Structure
